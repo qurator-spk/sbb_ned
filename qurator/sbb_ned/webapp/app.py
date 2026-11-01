@@ -20,8 +20,8 @@ from threading import Semaphore
 from qurator.sbb_ned.models.classifier_decider_queue import ClassifierDeciderQueue
 from qurator.sbb_ner.models.tokenization import BertTokenizer
 
-from ..embeddings.base import load_embeddings, filter_surface
-from ..models.ned_lookup import NEDLookup
+from qurator.sbb_ned.embeddings.base import load_embeddings, filter_surface
+from qurator.sbb_ned.models.ned_lookup import NEDLookup
 
 from nltk.stem.snowball import SnowballStemmer
 
@@ -39,8 +39,14 @@ app.logger.setLevel(logging.DEBUG)
 
 logger.info(__name__)
 
+app.config.from_file(os.path.join(os.getcwd(),
+                                  'de-config.json' if not os.environ.get('CONFIG')
+                                  else os.environ.get('CONFIG')), load=json.load)
 
-app.config.from_json('de-config.json' if not os.environ.get('CONFIG') else os.environ.get('CONFIG'))
+
+
+
+# app.config.from_json('de-config.json' if not os.environ.get('CONFIG') else os.environ.get('CONFIG'))
 
 # try:
 #     config_file = 'search-config.json' if not os.environ.get('CONFIG') else os.environ.get('CONFIG')

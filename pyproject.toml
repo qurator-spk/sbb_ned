@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qurator-sbb-ned"
+version = "0.0.2"
+description = "Qurator"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+authors = [
+    {name = "The Qurator Team", email = "qurator@sbb.spk-berlin.de"},
+]
+keywords = ["qurator", "ned"]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+urls = {Homepage = "https://qurator.ai"}
+
+dynamic = ["dependencies", "optional-dependencies"]
+
+[project.scripts]
+ned-sentence-data = "qurator.sbb_ned.cli:ned_sentence_data"
+ned-pairing = "qurator.sbb_ned.cli:ned_pairing"
+ned-train-test-split = "qurator.sbb_ned.cli:ned_train_test_split"
+ned-pairing-examples = "qurator.sbb_ned.cli:ned_pairing_examples"
+ned-bert = "qurator.sbb_ned.models.bert:main"
+build-index = "qurator.sbb_ned.cli:build"
+build-context-matrix = "qurator.sbb_ned.cli:build_context_matrix"
+build-from-context-matrix = "qurator.sbb_ned.cli:build_from_context_matrix"
+evaluate-index = "qurator.sbb_ned.cli:evaluate"
+evaluate-with-context = "qurator.sbb_ned.cli:evaluate_with_context"
+evaluate-combined = "qurator.sbb_ned.cli:evaluate_combined"
+clef2tsv-2020 = "qurator.sbb_ned.ground_truth.clef_hipe_2020:cli_clef2tsv"
+tsv2clef-2020 = "qurator.sbb_ned.ground_truth.clef_hipe_2020:cli_tsv2clef"
+clef2tsv-2022 = "qurator.sbb_ned.ground_truth.clef_hipe_2022:cli_clef2tsv"
+tsv2clef-2022 = "qurator.sbb_ned.ground_truth.clef_hipe_2022:cli_tsv2clef"
+compute-knb-coverage-2020 = "qurator.sbb_ned.ground_truth.clef_hipe_2020:compute_knb_coverage"
+compute-knb-coverage-2022 = "qurator.sbb_ned.ground_truth.clef_hipe_2022:compute_knb_coverage"
+sentence-stat-2020 = "qurator.sbb_ned.ground_truth.clef_hipe_2020:sentence_stat"
+sentence-stat-2022 = "qurator.sbb_ned.ground_truth.clef_hipe_2022:sentence_stat"
+train-decider = "qurator.sbb_ned.models.decider:train"
+test-decider = "qurator.sbb_ned.models.decider:test"
+extract-normalization-table = "qurator.sbb_ned.encoding.normalization:extract_normalization_table"
+adapt-normalization-table = "qurator.sbb_ned.encoding.normalization:adapt_table_to_corpus"
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+optional-dependencies.DEVEL = {file = ["requirements-devel.txt"]}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["qurator*"]
+exclude = ["*.tests", "*.tests.*", "tests.*", "tests", "data", "*.tar", "*.gz", "venv", "notebook"]
+
+[tool.setuptools.package-data]
+"*" = ["*.html", "*.js", "*.css", "*.map", "*.png", "*.txt"]

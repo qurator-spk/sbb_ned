@@ -8,7 +8,6 @@ import torch
 
 from qurator.utils.parallel import run as prun
 
-
 class Embeddings:
 
     def __init__(self, *args, **kwargs):

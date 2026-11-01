@@ -1,20 +1,27 @@
-tensorflow-gpu==1.15.5
-torch==1.2.0
-flair==0.4.3
-numpy==1.17.0
+tensorflow[gpu]
+flair
+numpy
 
-pandas
-tqdm
-click
+click==8.1.8
+Flask==3.1.0
+Flask-Caching==2.3.1
+gunicorn==23.0.0
+pandas==2.2.3
+scikit-learn==1.6.1
+scipy==1.15.2
+SoMaJo==2.4.3
+torch==2.6.0
+tqdm==4.67.1
+
+
 haversine
 pytest
 pytest-cov
-flask
-Flask-Caching
-somajo
 gensim
 annoy
 nltk
-qurator-sbb-utils
-qurator-sbb-ner
+
+qurator-sbb-utils @ git+https://github.com/qurator-spk/sbb_utils.git
+qurator-sbb-ner @ git+https://github.com/qurator-spk/sbb_ner.git
+
 
